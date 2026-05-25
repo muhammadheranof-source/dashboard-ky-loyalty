@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Cashloy KY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-mark">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="white"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 20V10" />
+            <path d="M18 20V4" />
+            <path d="M6 20v-4" />
+          </svg>
+        </div>
+        <div>
+          <h1>Campaign Cashloy KY</h1>
+          <span class="header-sub">Registration Monitoring</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="month-selector">
+          <label for="monthSelect">Period</label>
+          <select id="monthSelect"></select>
+        </div>
+        <div class="header-actions">
+          <span class="mode-badge" id="modeBadge">DB</span>
+          <button class="btn btn-primary" id="btnDownloadCsv">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="margin-right: 4px; vertical-align: -1px"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            CSV
+          </button>
+          <label class="btn btn-ghost" for="csvUpload">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="margin-right: 4px; vertical-align: -1px"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Upload
+          </label>
+          <input
+            type="file"
+            id="csvUpload"
+            accept=".csv"
+            style="display: none"
+          />
+          <button class="btn btn-ghost btn-sm" id="btnSwitchMode">
+            Switch to CSV
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Summary Cards — Dynamic Grid with Dominant KPIs -->
+      <section class="section">
+        <div class="section-title">
+          <h2>Summary Nationwide</h2>
+          <span class="section-sub">Overall data for selected period</span>
+        </div>
+        <div class="summary-grid">
+          <!-- Dominant: Total Target -->
+          <div
+            class="card summary-card summary-card--hero summary-card--target"
+          >
+            <div class="card-icon icon-target">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="6" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-label">Total Target</div>
+              <div class="card-value" id="valTarget">-</div>
+              <div class="card-sub">TID terdaftar campaign</div>
+            </div>
+          </div>
+
+          <!-- Dominant: Registration Rate -->
+          <div
+            class="card summary-card summary-card--hero summary-card--regrate"
+          >
+            <div class="card-icon icon-pct">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="19" y1="5" x2="5" y2="19" />
+                <circle cx="6.5" cy="6.5" r="2.5" />
+                <circle cx="17.5" cy="17.5" r="2.5" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-label">Registration Rate</div>
+              <div class="card-value" id="valRegRate">-</div>
+              <div class="progress-bar-container">
+                <div
+                  class="progress-bar progress-primary"
+                  id="barRegRate"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regular: Registered -->
+          <div class="card summary-card summary-card--registered">
+            <div class="card-icon icon-check">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-label">Registered</div>
+              <div class="card-value" id="valRegistered">-</div>
+            </div>
+          </div>
+
+          <!-- Regular: Unregistered -->
+          <div class="card summary-card summary-card--unregistered">
+            <div class="card-icon icon-x">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="15" y1="9" x2="9" y2="15" />
+                <line x1="9" y1="9" x2="15" y2="15" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-label">Unregistered</div>
+              <div class="card-value" id="valUnregistered">-</div>
+            </div>
+          </div>
+
+          <!-- Regular: SV > 1 Juta -->
+          <div class="card summary-card summary-card--sv">
+            <div class="card-icon icon-chart">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+            </div>
+            <div class="card-body">
+              <div class="card-label">SV > 1 Juta</div>
+              <div class="card-value" id="valSvAbove">-</div>
+              <div class="card-sub" id="valSvSub">-</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="section">
+        <div class="charts-grid">
+          <div class="card chart-card">
+            <div class="card-header"><h3>Registration Status</h3></div>
+            <div class="chart-container">
+              <canvas id="chartRegStatus"></canvas>
+            </div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header"><h3>Top 10 RO by Target</h3></div>
+            <div class="chart-container chart-container-wide">
+              <canvas id="chartTopRO"></canvas>
+            </div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header"><h3>SV Distribution</h3></div>
+            <div class="chart-container"><canvas id="chartSV"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Per-RO Table -->
+      <section class="section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Target per Regional Office</h3>
+          </div>
+          <div class="table-wrap">
+            <table id="tableRO">
+              <thead>
+                <tr>
+                  <th
+                    class="sortable"
+                    data-col="regional_office"
+                    data-type="string"
+                  >
+                    Regional Office <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="total_target"
+                    data-type="number"
+                  >
+                    Target <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="registered"
+                    data-type="number"
+                  >
+                    Registered <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="unregistered"
+                    data-type="number"
+                  >
+                    Unregistered <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="reg_rate"
+                    data-type="number"
+                  >
+                    Reg Rate <span class="sort-icon"></span>
+                  </th>
+                  <th class="progress-col">Progress</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pagRO"></div>
+        </div>
+      </section>
+
+      <!-- TID Detail -->
+      <section class="section">
+        <div class="card">
+          <div class="card-header">
+            <h3>Detail TID</h3>
+            <div class="card-header-actions">
+              <div class="tab-bar">
+                <button class="tab active" data-tab="registered">
+                  Registered
+                </button>
+                <button class="tab" data-tab="unregistered">
+                  Unregistered
+                </button>
+                <button class="tab" data-tab="svgrowth">SV Growth</button>
+              </div>
+              <div class="filter-group">
+                <label for="roFilter">RO:</label>
+                <select id="roFilter">
+                  <option value="">All</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registered TID -->
+          <div class="table-wrap tab-content active" id="tabRegistered">
+            <table id="tableRegistered">
+              <thead>
+                <tr>
+                  <th class="sortable" data-col="tid" data-type="string">
+                    TID <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="sortable"
+                    data-col="regional_office"
+                    data-type="string"
+                  >
+                    Regional Office <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="total_cashier"
+                    data-type="number"
+                  >
+                    Total Cashier <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="sales_volume"
+                    data-type="number"
+                  >
+                    Sales Volume <span class="sort-icon"></span>
+                  </th>
+                  <th class="sortable" data-col="sv_status" data-type="string">
+                    SV Status <span class="sort-icon"></span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="pagination" id="pagRegistered"></div>
+          </div>
+
+          <!-- Unregistered TID -->
+          <div class="table-wrap tab-content" id="tabUnregistered">
+            <table id="tableUnregistered">
+              <thead>
+                <tr>
+                  <th class="sortable" data-col="tid" data-type="string">
+                    TID <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="sortable"
+                    data-col="regional_office"
+                    data-type="string"
+                  >
+                    Regional Office <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="total_cashier"
+                    data-type="number"
+                  >
+                    Total Cashier <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="sales_volume"
+                    data-type="number"
+                  >
+                    Sales Volume <span class="sort-icon"></span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="pagination" id="pagUnregistered"></div>
+          </div>
+
+          <!-- SV Growth -->
+          <div class="table-wrap tab-content" id="tabSvgrowth">
+            <table id="tableSvgrowth">
+              <thead>
+                <tr>
+                  <th class="sortable" data-col="tid" data-type="string">
+                    TID <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="sortable"
+                    data-col="regional_office"
+                    data-type="string"
+                  >
+                    Regional Office <span class="sort-icon"></span>
+                  </th>
+                  <th
+                    class="num sortable"
+                    data-col="sales_volume"
+                    data-type="number"
+                  >
+                    Sales Volume <span class="sort-icon"></span>
+                  </th>
+                  <th class="sortable" data-col="sv_status" data-type="string">
+                    SV Status <span class="sort-icon"></span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="pagination" id="pagSvgrowth"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
